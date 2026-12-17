@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahabharat Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:#fff;font-family:Arial,sans-serif}
+header{padding:25px 18px;background:#202b43;text-align:center}
+h1{color:#ffd36a;margin:5px}
+main{max-width:750px;margin:auto;padding:18px}
+.card{background:#202b43;padding:18px;border-radius:14px;margin:16px 0}
+button{background:#e7a936;color:#171717;border:0;padding:12px 16px;border-radius:9px;font-weight:bold;margin:5px;cursor:pointer}
+.secondary{background:#394968;color:white}
+p{line-height:1.7}
+.scene{border-bottom:1px solid #45516a;padding:12px 0}
+small{color:#c7d2e8}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 Mahabharat Studio</h1>
+<p>आपकी अपनी मुफ्त कहानी वीडियो वर्कशॉप</p>
+</header>
+<main>
+<div class="card">
+<h2>महाभारत | Episode 1</h2>
+<h3>राजा शांतनु और मां गंगा का रहस्य</h3>
+<p>Realistic 3D Cinematic • Hindi • Vertical 9:16</p>
+<button onclick="speak()">🔊 कहानी सुनें</button>
+<button class="secondary" onclick="stop()">⏹ रोकें</button>
+<button class="secondary" onclick="downloadScript()">⬇ स्क्रिप्ट डाउनलोड</button>
+</div>
+
+<div class="card">
+<h2>🎙️ हिंदी वॉइसओवर स्क्रिप्ट</h2>
+<p id="script">
+क्या एक मां अपने ही सात पुत्रों को नदी में प्रवाहित कर सकती है?
+
+कुरुवंश की कथा में एक ऐसी घटना हुई, जिसने पूरे हस्तिनापुर का भविष्य बदल दिया।
+
+प्राचीन हस्तिनापुर में राजा शांतनु राज्य करते थे। एक दिन गंगा नदी के किनारे उनकी मुलाकात एक दिव्य स्त्री से हुई। वह स्वयं देवी गंगा थीं।
+
+राजा शांतनु उनसे प्रेम करने लगे और विवाह का प्रस्ताव रखा।
+
+गंगा ने एक शर्त रखी। उन्होंने कहा, राजन! आप मेरे किसी भी कार्य पर सवाल नहीं करेंगे। जिस दिन आपने मुझे रोका, मैं आपको छोड़कर चली जाऊंगी।
+
+राजा ने शर्त स्वीकार कर ली।
+
+कुछ समय बाद उनके घर एक पुत्र का जन्म हुआ। लेकिन गंगा उस नवजात को नदी में प्रवाहित कर आईं। राजा दुखी थे, लेकिन वचन के कारण चुप रहे।
+
+ऐसा सात बार हुआ।
+
+जब आठवें पुत्र का जन्म हुआ और गंगा उसे भी नदी की ओर ले जाने लगीं, तब राजा शांतनु खुद को रोक नहीं पाए।
+
+उन्होंने पुकारा, बस करो गंगा! आखिर तुम ऐसा क्यों कर रही हो?
+
+राजा ने अपना वचन तोड़ दिया था।
+
+अब क्या गंगा उन्हें छोड़कर चली जाएंगी? और उन सात पुत्रों का असली रहस्य क्या था?
+
+जानिए अगले भाग में!
+</p>
+</div>
+
+<div class="card">
+<h2>🎥 वीडियो के 7 सीन</h2>
+<div id="scenes"></div>
+</div>
+
+<div class="card">
+<h2>📌 वीडियो सेटिंग</h2>
+<p>फॉर्मेट: 9:16 Vertical</p>
+<p>क्वालिटी लक्ष्य: 1080 × 1920</p>
+<p>लुक: Realistic 3D Cinematic</p>
+<p>आवाज़: गंभीर पुरुष हिंदी नैरेशन</p>
+</div>
+</main>
+
+<script>
+const scenes=[
+"प्राचीन हस्तिनापुर का भव्य दृश्य, महल, मंदिर और सुबह की सुनहरी रोशनी।",
+"राजा शांतनु घोड़े पर सवार होकर गंगा नदी के किनारे जंगल से गुजरते हुए।",
+"गंगा नदी के किनारे सफेद और सुनहरी साड़ी में दिव्य देवी गंगा, शांत चेहरा।",
+"राजा शांतनु और देवी गंगा नदी किनारे विवाह की शर्त पर बात करते हुए।",
+"देवी गंगा नवजात शिशु को गोद में लिए नदी किनारे, दृश्य भावुक और गैर-ग्राफिक।",
+"आठवें पुत्र को नदी की ओर ले जाती गंगा को राजा शांतनु रोकते हुए।",
+"देवी गंगा राजा शांतनु की ओर मुड़ती हुईं, रहस्यमय वातावरण और क्लिफहैंगर।"
+];
+
+const box=document.getElementById("scenes");
+scenes.forEach((s,i)=>{
+const d=document.createElement("div");
+d.className="scene";
+const t=document.createElement("p");
+t.textContent="Scene "+(i+1)+": "+s;
+const b=document.createElement("button");
+b.className="secondary";
+b.textContent="प्रॉम्प्ट कॉपी करें";
+b.onclick=()=>navigator.clipboard.writeText(
+"Vertical 9:16, realistic 3D Indian mythology cinematic film still. "+s+
+" Consistent character appearance, detailed ancient Indian setting, dramatic lighting."
+).then(()=>alert("Prompt copied!"));
+d.append(t,b);
+box.append(d);
+});
+
+function speak(){
+if(!("speechSynthesis" in window)){
+alert("इस ब्राउज़र में आवाज़ की सुविधा उपलब्ध नहीं है।");
+return;
+}
+stop();
+const u=new SpeechSynthesisUtterance(
+document.getElementById("script").innerText
+);
+u.lang="hi-IN";
+u.rate=0.9;
+u.pitch=0.85;
+speechSynthesis.speak(u);
+}
+function stop(){
+if("speechSynthesis" in window)speechSynthesis.cancel();
+}
+function downloadScript(){
+const text=document.getElementById("script").innerText;
+const a=document.createElement("a");
+const file=new Blob([text],{type:"text/plain;charset=utf-8"});
+a.href=URL.createObjectURL(file);
+a.download="Mahabharat-Episode-1.txt";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
